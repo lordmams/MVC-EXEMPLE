@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏗️ MVC Express</a>
+            <ul class="nav-links">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/users" class="active">Utilisateurs</a></li>
+                <li><a href="/products">Produits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>👥 <%= title %></h1>
+            <a href="/users/new" class="btn btn-primary">➕ Nouvel utilisateur</a>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Total:</span>
+                <span class="stat-value"><%= totalCount %></span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Âge moyen:</span>
+                <span class="stat-value"><%= averageAge %> ans</span>
+            </div>
+        </div>
+
+        <% if (users.length === 0) { %>
+            <div class="empty-state">
+                <p>Aucun utilisateur trouvé.</p>
+                <a href="/users/new" class="btn btn-primary">Créer le premier utilisateur</a>
+            </div>
+        <% } else { %>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Âge</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach(user => { %>
+                        <tr>
+                            <td><%= user.id %></td>
+                            <td><%= user.name %></td>
+                            <td><%= user.email %></td>
+                            <td><%= user.age || 'N/A' %></td>
+                            <td class="actions">
+                                <a href="/users/<%= user.id %>" class="btn btn-sm btn-info">👁️ Voir</a>
+                                <a href="/users/<%= user.id %>/edit" class="btn btn-sm btn-warning">✏️ Modifier</a>
+                                <form action="/users/<%= user.id %>?_method=DELETE" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')">🗑️ Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Projet MVC Express</p>
+        </div>
+    </footer>
+</body>
+</html> 

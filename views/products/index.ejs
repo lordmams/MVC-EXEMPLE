@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏗️ MVC Express</a>
+            <ul class="nav-links">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/users">Utilisateurs</a></li>
+                <li><a href="/products" class="active">Produits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>📦 <%= title %></h1>
+            <a href="/products/new" class="btn btn-primary">➕ Nouveau produit</a>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Total:</span>
+                <span class="stat-value"><%= totalCount %></span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">En stock:</span>
+                <span class="stat-value"><%= inStockCount %></span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Valeur totale:</span>
+                <span class="stat-value"><%= totalValue %> €</span>
+            </div>
+        </div>
+
+        <% if (products.length === 0) { %>
+            <div class="empty-state">
+                <p>Aucun produit trouvé.</p>
+                <a href="/products/new" class="btn btn-primary">Créer le premier produit</a>
+            </div>
+        <% } else { %>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Description</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% products.forEach(product => { %>
+                        <tr>
+                            <td><%= product.id %></td>
+                            <td><%= product.name %></td>
+                            <td><%= product.description.substring(0, 50) %>...</td>
+                            <td><%= product.price.toFixed(2) %> €</td>
+                            <td><%= product.stock %></td>
+                            <td>
+                                <% if (product.isInStock()) { %>
+                                    <span class="badge badge-success">✅ En stock</span>
+                                <% } else { %>
+                                    <span class="badge badge-danger">❌ Rupture</span>
+                                <% } %>
+                            </td>
+                            <td class="actions">
+                                <a href="/products/<%= product.id %>" class="btn btn-sm btn-info">👁️ Voir</a>
+                                <a href="/products/<%= product.id %>/edit" class="btn btn-sm btn-warning">✏️ Modifier</a>
+                                <form action="/products/<%= product.id %>?_method=DELETE" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')">🗑️ Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Projet MVC Express</p>
+        </div>
+    </footer>
+</body>
+</html> 

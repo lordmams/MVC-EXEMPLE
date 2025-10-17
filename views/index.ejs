@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏗️ MVC Express</a>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Accueil</a></li>
+                <li><a href="/users">Utilisateurs</a></li>
+                <li><a href="/products">Produits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hero">
+            <h1>🏗️ Projet MVC Express</h1>
+            <p class="subtitle">Architecture MVC avec POO et Base de Données SQLite</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Gestion des Utilisateurs</h3>
+                <p>CRUD complet avec validation des données et gestion des emails uniques</p>
+                <a href="/users" class="btn btn-primary">Voir les utilisateurs</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Gestion des Produits</h3>
+                <p>Gestion d'inventaire avec suivi du stock et calcul de valeur totale</p>
+                <a href="/products" class="btn btn-primary">Voir les produits</a>
+            </div>
+        </div>
+
+        <div class="architecture-section">
+            <h2>🎯 Architecture du Projet</h2>
+            <div class="architecture-grid">
+                <div class="arch-card">
+                    <h4>📁 Models (POO)</h4>
+                    <p>Classes User et Product avec méthodes statiques et d'instance</p>
+                </div>
+                <div class="arch-card">
+                    <h4>👁️ Views (EJS)</h4>
+                    <p>Templates dynamiques pour l'affichage des données</p>
+                </div>
+                <div class="arch-card">
+                    <h4>🎮 Controllers</h4>
+                    <p>Gestion des requêtes HTTP et logique de routage</p>
+                </div>
+                <div class="arch-card">
+                    <h4>⚙️ Services</h4>
+                    <p>Logique métier en POO séparée des contrôleurs</p>
+                </div>
+                <div class="arch-card">
+                    <h4>💾 Database (SQLite)</h4>
+                    <p>Singleton pour la gestion de la connexion</p>
+                </div>
+                <div class="arch-card">
+                    <h4>🛣️ Routes</h4>
+                    <p>Routes RESTful pour chaque ressource</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="concepts-section">
+            <h2>📚 Concepts Démontrés</h2>
+            <ul class="concepts-list">
+                <li>✅ Architecture MVC (Model-View-Controller)</li>
+                <li>✅ Programmation Orientée Objet (Classes, Méthodes, Encapsulation)</li>
+                <li>✅ Pattern Singleton pour la base de données</li>
+                <li>✅ CRUD complet (Create, Read, Update, Delete)</li>
+                <li>✅ Validation des données</li>
+                <li>✅ Gestion des erreurs avec middleware</li>
+                <li>✅ Routes RESTful</li>
+                <li>✅ Séparation des responsabilités (Models, Services, Controllers)</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Projet MVC Express - Exemple pédagogique</p>
+        </div>
+    </footer>
+</body>
+</html> 

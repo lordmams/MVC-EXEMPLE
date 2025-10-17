@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏗️ MVC Express</a>
+            <ul class="nav-links">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/users">Utilisateurs</a></li>
+                <li><a href="/products" class="active">Produits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>📦 <%= title %></h1>
+            <div>
+                <a href="/products/<%= product.id %>/edit" class="btn btn-warning">✏️ Modifier</a>
+                <a href="/products" class="btn btn-secondary">← Retour</a>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-row">
+                <span class="detail-label">ID:</span>
+                <span class="detail-value"><%= product.id %></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Nom:</span>
+                <span class="detail-value"><%= product.name %></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Description:</span>
+                <span class="detail-value"><%= product.description %></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Prix:</span>
+                <span class="detail-value"><%= product.getFormattedPrice() %></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Stock:</span>
+                <span class="detail-value"><%= product.stock %> unités</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Statut:</span>
+                <span class="detail-value">
+                    <% if (product.isInStock()) { %>
+                        <span class="badge badge-success">✅ En stock</span>
+                    <% } else { %>
+                        <span class="badge badge-danger">❌ Rupture de stock</span>
+                    <% } %>
+                </span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Valeur totale:</span>
+                <span class="detail-value"><%= (product.price * product.stock).toFixed(2) %> €</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Date de création:</span>
+                <span class="detail-value"><%= new Date(product.created_at).toLocaleString('fr-FR') %></span>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <form action="/products/<%= product.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')">
+                <button type="submit" class="btn btn-danger">🗑️ Supprimer ce produit</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Projet MVC Express</p>
+        </div>
+    </footer>
+</body>
+</html> 
